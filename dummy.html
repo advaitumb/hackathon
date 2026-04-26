@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Watermark Test Site</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #121212; color: #ececec; text-align: center; }
+        .wrapper { margin-top: 50px; }
+        .video-box { border: 5px solid #444; display: inline-block; background: #000; border-radius: 8px; overflow: hidden; }
+        .status { color: #00ff00; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <h1>Dummy Piracy Stream Lab</h1>
+        <p class="status">● LIVE SCANNING ENABLED</p>
+
+        <div class="video-box">
+            {% if video_to_play %}
+                <video width="720" controls autoplay muted>
+                    <source src="{{ url_for('static', filename=video_to_play) }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            {% else %}
+                <div style="width:720px; height:405px; display:flex; align-items:center; justify-content:center;">
+                    <p>No video file detected in C:\ai_test\static</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <div style="margin-top: 30px; border-top: 1px solid #333; padding-top: 20px;">
+            <h3>Upload Test Clip</h3>
+            <form action="/upload" method="post" enctype="multipart/form-data">
+                <input type="file" name="video_file" accept="video/*">
+                <button type="submit" style="padding: 10px 20px; cursor: pointer;">Post Video</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
